@@ -16,6 +16,7 @@ Use it from a repository's `renovate.json`:
 - Runs weekly, Monday before 06:00 (Europe/Berlin).
 - Waits until a release is at least 7 days old before proposing it (`minimumReleaseAge`), so a compromised or quickly retracted release is unlikely to land.
 - Groups all npm patch and minor updates into one pull request per repository, composer patch and minor updates into another, and GitHub Actions patch, minor and digest updates into a third.
+- Pins third-party GitHub Actions to a commit digest and keeps the full version in a trailing comment (`helpers:pinGitHubActionDigestsToSemver`); first-party `actions/*` stay on their version tags. Pin and digest updates fall into the same weekly GitHub Actions group.
 - Breaking non-major updates (0.x minors, prerelease jumps) in any manager (npm, Docker, pip, composer) go into a separate group that is created only after approval on the Dependency Dashboard.
 - Package replacements (a dependency moving to a new package name, such as `framer-motion` to `motion`) are created only after approval on the Dependency Dashboard.
 - Raises dependency ranges in `package.json` together with the lockfile (`rangeStrategy: bump`); `engines`, Docker tags and `setup-node` keep their precision, and `engines` is never changed.
